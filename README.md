@@ -1,18 +1,28 @@
 # Secret Republic V3: Browser-Based Cyber Security RPG
 
+<div align="center">
+
 [![CI](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3/actions/workflows/ci.yml/badge.svg)](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3/actions/workflows/ci.yml)
 [![Docker image](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3/actions/workflows/docker.yml/badge.svg)](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3/pkgs/container/secret-republic-browser-based-cyber-security-rpg-v3)
 [![Docs](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3/actions/workflows/docs.yml/badge.svg)](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v3/)
 [![Latest release](https://img.shields.io/github/v/release/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3?include_prereleases&sort=semver)](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[Documentation](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v3/) |
+[Quick start](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v3/getting-started/quick-start/) |
+[Screenshots](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v3/game/screenshots/) |
+[Docker image](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3/pkgs/container/secret-republic-browser-based-cyber-security-rpg-v3) |
+[Releases](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3/releases) |
+[Contributing](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v3/development/contributing/) |
+[Version 4](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4)
+
+</div>
+
 ![Secret Republic](screens/cover.jpg)
 
 **Secret Republic V3** is an open source, post-apocalyptic **cyber security RPG** for the browser. Players
 break into servers from a terminal, build and upgrade their own machines, join organizations, wage wars
 over zones of the Grid and compete in weekly hackdowns. An admin panel and mission designer are included.
-
-**📖 Documentation: https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v3/**
 
 ## Features
 
