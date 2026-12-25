@@ -64,6 +64,7 @@ elseif (isset($_POST['mount']))
 			elseif ($component['type'] == 5 || $component['type'] == 6)
 			{
 				$componentToReplace = handlePickSlotForComponent($server, $component, $_POST['slot']);
+				if (!$componentToReplace) $load = 'pick_slot';
 			}
 
 			if (!there_are_errors() && ($load != 'pick_slot' || $componentToReplace))

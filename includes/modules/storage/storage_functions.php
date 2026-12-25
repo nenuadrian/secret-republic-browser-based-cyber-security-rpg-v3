@@ -56,6 +56,10 @@ function sellComponentFromStorage($user_id, $storage_id)
 }
 
 
+/**
+ * The RAM or HDD slot that a component goes into: the mounted component it replaces, "freeSlot",
+ * or false when the player still has to pick one, with the choices in the template's variables.
+ */
 function handlePickSlotForComponent($server, $component, $pickedSlot = false)
 {
   global $container;
@@ -67,6 +71,7 @@ function handlePickSlotForComponent($server, $component, $pickedSlot = false)
                           where sc.server_id = ? and c.type = ?',
                 array($server->server_id, $component['type']));
 
+  $slotsAreAvailable = 0;
   if ( $component['type'] == 5)
   {
     if ($server->server['ram_slots'] > count($slots))
@@ -80,12 +85,14 @@ function handlePickSlotForComponent($server, $component, $pickedSlot = false)
   if (isset($pickedSlot))
   {
     $pickedSlot = intval($pickedSlot);
+    $componentToReplace = false;
     if ($pickedSlot === 0 && $slotsAreAvailable)
       $componentToReplace = "freeSlot";
     else
-      foreach ($slots as $componentToReplace)
-        if ($componentToReplace['relation_id'] == $_POST['slot'])
+      foreach ($slots as $slot)
+        if ($slot['relation_id'] == $pickedSlot)
         {
+          $componentToReplace = $slot;
           if ($component['ram'])
             if ($server->server['total_ram'] - $componentToReplace['ram'] + $component['ram'] < $server->server['ram_usage'])
               add_alert("Current RAM usage is higher than available RAM after replace");
@@ -97,12 +104,11 @@ function handlePickSlotForComponent($server, $component, $pickedSlot = false)
 
           break;
         }
-    if (!there_are_errors())
+    if ($componentToReplace && !there_are_errors())
       return $componentToReplace;
   }
 
   $tVars["slots"] = $slots;
-  $load = "pick_slot";
   $tVars['slotsAreAvailable'] = $slotsAreAvailable;
   return false;
 }
@@ -118,7 +124,7 @@ function replaceComponentWithComponent($server, &$component, &$componentToReplac
                         left outer join components c on c.component_id = sc.component_id
                         where sc.server_id = ? and c.type = ? limit 1',
                       array($server->server_id, $component['type']));
-    $componentToReplace = $componentToReplace[0];
+    $componentToReplace = $componentToReplace[0] ?? false;
   }
 
 
@@ -126,7 +132,12 @@ function replaceComponentWithComponent($server, &$component, &$componentToReplac
 
 
 
-  if ($componentToReplace['relation_id'])
+  // The free slot is a string, so it's checked before the fields of a component are read.
+  if ($componentToReplace === 'freeSlot')
+  {
+    $componentToReplace = array('name' => "Free slot");
+  }
+  elseif ($componentToReplace)
   {
     $db->where('relation_id', $componentToReplace['relation_id'])
        ->delete('server_components');
@@ -137,10 +148,6 @@ function replaceComponentWithComponent($server, &$component, &$componentToReplac
       'damage' => $componentToReplace['damage'],
     );
     $db->insert('storage', $newStorage);
-  }
-  elseif ($componentToReplace == 'freeSlot')
-  {
-    $componentToReplace = array('name' => "Free slot");
   }
 
   $insertData = array(
